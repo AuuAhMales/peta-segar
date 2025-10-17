@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Peta Segar</title>
+
+  <link rel="stylesheet" href="style.css?v=20251017" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster/dist/MarkerCluster.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster/dist/MarkerCluster.Default.css" />
+</head>
+<body>
+  <header class="navbar" role="banner" aria-label="Navigasi utama">
+    <div class="nav-inner">
+      <div class="brand">
+        <img src="img/logo.png" alt="Peta Segar" class="site-logo">
+        <span class="brand-text">Peta Segar</span>
+      </div>
+
+      <div class="search-wrap">
+        <input id="searchInput" type="search" placeholder="Cari nama stand..." list="listStand" />
+        <datalist id="listStand"></datalist>
+        <button id="btnSearch" title="Cari">🔍</button>
+      </div>
+
+      <nav class="nav-links" aria-label="Tautan">
+        <a href="#" class="nav-link active" data-target="home">Beranda</a>
+        <a href="#" class="nav-link" data-target="map">Peta</a>
+        <a href="#" class="nav-link" data-target="about">Tentang</a>
+        <a href="admin/login.php" class="nav-link">Admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HOME -->
+    <section id="home" class="page active" aria-label="Beranda">
+      <div class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+          <h1>Temukan Stand Minuman Segar</h1>
+          <p>Jelajahi Es Teh, Kopi, Jus & camilan di Kota Palu.</p>
+
+          <div class="stats">
+            <div class="stat">
+              <div class="stat-number">30+</div>
+              <div class="stat-label">Stand Minuman</div>
+            </div>
+            <div class="stat">
+              <div class="stat-number">5</div>
+              <div class="stat-label">Kategori</div>
+            </div>
+            <div class="stat">
+              <div class="stat-number">100%</div>
+              <div class="stat-label">Data Survei</div>
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <button id="openMapBtn" class="btn-primary">Akses Peta Sekarang</button>
+            <a href="admin/login.php" class="btn-outline">Admin</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAP -->
+    <section id="map" class="page" aria-label="Peta">
+      <div id="mapid" class="map-full" aria-hidden="false"></div>
+      <button id="closeMapBtn" class="close-map" title="Tutup Peta">✕</button>
+      <div id="legendContainer" class="legend-wrap"></div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="page" aria-label="Tentang">
+      <div class="wrap about-wrap">
+        <div class="about-main">
+          <button id="leftAbout" class="circle-btn" aria-label="Sebelumnya">◀</button>
+          <div id="aboutFrame" class="about-frame" tabindex="0" aria-live="polite"></div>
+          <button id="rightAbout" class="circle-btn" aria-label="Berikutnya">▶</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="sitefoot">© 2025 Peta Segar — Data hasil survei lapangan</footer>
+
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet.markercluster/dist/leaflet.markercluster.js"></script>
+  <script src="script.js?v=20251017"></script>
+</body>
+</html>
